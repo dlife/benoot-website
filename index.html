@@ -4,703 +4,651 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Dieter Benoot — 3D-print portfolio</title>
+<meta name="theme-color" content="#0b0d10" />
 <style>
   :root {
-    --bg: #faf5ef;
-    --bg-soft: #f3e9de;
-    --ink: #3b2f2a;
-    --ink-soft: #6f5f56;
-    --terra: #c1633b;
-    --terra-deep: #a34e2c;
-    --cream: #fff9f2;
-    --line: #e5d8ca;
-    --radius: 14px;
-    --shadow: 0 6px 24px rgba(59, 47, 42, .10);
-    --shadow-lift: 0 14px 34px rgba(59, 47, 42, .16);
-    --serif: "Georgia", "Times New Roman", serif;
+    --bg: #0b0d10; --panel: #13171c; --panel-2: #1a2027;
+    --ink: #eef2f4; --soft: #97a3ad; --line: #252c34;
+    --acc: #c8ff3e; --acc-ink: #111504; --radius: 18px;
+    --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
     --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.65; }
-  h1, h2, h3 { font-family: var(--serif); font-weight: 600; letter-spacing: -.01em; }
-  a { color: var(--terra-deep); }
-  img { max-width: 100%; display: block; }
-  section { max-width: 1080px; margin: 0 auto; padding: 88px 24px; }
-  .sec-kicker {
-    display: block; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
-    color: var(--terra-deep); margin-bottom: 10px; font-weight: 600;
-  }
-  section h2 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
-  .sec-lead { margin-top: 14px; color: var(--ink-soft); max-width: 46rem; font-size: 1.04rem; }
-  .stats { display: flex; gap: 48px; margin-top: 34px; flex-wrap: wrap; }
-  .stats .stat b { display: block; font-family: var(--serif); font-size: 2rem; color: var(--terra-deep); line-height: 1.2; }
-  .stats .stat span { font-size: .86rem; color: var(--ink-soft); }
+  body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+  img, video { max-width: 100%; display: block; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+  h1, h2, h3 { line-height: 1.1; letter-spacing: -.025em; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; scroll-margin-top: 60px; }
+  .kicker { font: 600 .76rem var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--acc); display: block; margin-bottom: 12px; }
+  h2 { font-size: clamp(1.9rem, 4.5vw, 3rem); }
+  .lead { color: var(--soft); max-width: 44rem; margin-top: 16px; }
 
-  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  #progress { position: fixed; top: 0; left: 0; height: 3px; width: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX(0); z-index: 40; }
+  header { position: fixed; inset: 0 0 auto 0; z-index: 30; background: rgba(11,13,16,.72); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .brand { color: var(--ink); text-decoration: none; font-weight: 800; letter-spacing: -.02em; }
+  .brand i { color: var(--acc); font-style: normal; }
+  nav a { color: var(--soft); text-decoration: none; font: .82rem var(--mono); padding: 8px 10px; border-radius: 8px; }
+  nav a:hover { color: var(--acc); background: var(--panel); }
+
+  .hero { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; position: relative; padding: 90px 0 40px;
+    background:
+      radial-gradient(60% 55% at 75% 45%, rgba(200,255,62,.10), transparent 70%),
+      linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 48px,
+      linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 48px 100%,
+      var(--bg);
+  }
+  .hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, var(--bg) 85%); pointer-events: none; }
+  .hero .wrap { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap: 32px; align-items: center; position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(2.6rem, 6.4vw, 4.8rem); font-weight: 850; }
+  .hero h1 em { font-style: normal; color: var(--acc); }
+  .hero .lead { font-size: 1.1rem; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+  .btn { border: 1px solid var(--acc); background: var(--acc); color: var(--acc-ink); font: 700 .95rem var(--sans); padding: 13px 24px; border-radius: 999px; text-decoration: none; cursor: pointer; transition: transform .2s, box-shadow .2s; }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 10px 34px rgba(200,255,62,.28); }
+  .btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  .stage { position: relative; height: min(62vh, 560px); min-height: 320px; }
+  .stage canvas { display: block; width: 100%; height: 100%; cursor: grab; }
+  .stage .msg { position: absolute; inset: auto 0 0 0; text-align: center; font: .75rem var(--mono); color: var(--soft); }
+  .stage .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
+  .chip { border: 1px solid var(--line); background: var(--panel); color: var(--soft); font: .76rem var(--mono); padding: 7px 13px; border-radius: 999px; cursor: pointer; transition: .2s; }
+  .chip:hover { color: var(--ink); border-color: var(--acc); }
+  .chip[aria-pressed="true"] { background: var(--acc); color: var(--acc-ink); border-color: var(--acc); }
+
+  .printers { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; margin-top: 36px; }
+  .printer { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; overflow: hidden; }
+  .printer::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent, var(--acc), transparent); animation: scan 3.6s ease-in-out infinite; }
+  @keyframes scan { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+  .printer header, .printer .top { display: flex; justify-content: space-between; align-items: center; font: 700 .85rem var(--mono); color: var(--acc); }
+  .printer .top span:last-child { color: var(--soft); font-weight: 400; }
+  .printer h3 { font-size: 1.35rem; margin: 14px 0 12px; overflow-wrap: anywhere; }
+  .printer .weight { font: 2.2rem var(--mono); }
+  .printer .weight small { font-size: .9rem; color: var(--soft); }
+
+  .stats { display: flex; flex-wrap: wrap; gap: 18px 64px; margin-top: 44px; }
+  .stats b { display: block; font: 800 3.2rem var(--sans); color: var(--acc); line-height: 1; font-variant-numeric: tabular-nums; }
+  .stats span { color: var(--soft); font-size: .9rem; }
+
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; text-align: left; color: inherit; font: inherit; display: flex; flex-direction: column; transition: border-color .25s, transform .25s, box-shadow .25s; }
+  .card:hover { border-color: var(--acc); transform: translateY(-5px); box-shadow: 0 18px 44px rgba(0,0,0,.55); }
+  .card .thumb { display: block; aspect-ratio: 4/3; position: relative; overflow: hidden; background: var(--panel-2); }
+  .card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .card:hover .thumb img { transform: scale(1.07); }
+  .badge { position: absolute; bottom: 12px; left: 12px; background: var(--acc); color: var(--acc-ink); font: 700 .7rem var(--mono); padding: 4px 10px; border-radius: 999px; }
+  .card .body { display: block; padding: 18px 20px 20px; }
+  .card h3 { font-size: 1.15rem; }
+  .specs { display: flex; flex-wrap: wrap; gap: 6px 16px; font: .76rem var(--mono); color: var(--soft); margin-top: 10px; }
+  .specs b { color: var(--ink); }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s, transform .7s; }
   .reveal.in { opacity: 1; transform: none; }
+
+  dialog { margin: auto; width: min(920px, calc(100% - 24px)); max-height: calc(100% - 24px); background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius); overflow: auto; }
+  dialog::backdrop { background: rgba(3,4,6,.86); backdrop-filter: blur(6px); }
+  dialog[open] { animation: pop .25s ease; }
+  @keyframes pop { from { transform: scale(.96); opacity: 0; } }
+  .d-media { background: #07090b; position: relative; }
+  .d-media > img, .d-media > video { width: 100%; max-height: 62vh; object-fit: contain; }
+  .d-media .stage { height: 55vh; }
+  .zoom { position: relative; overflow: hidden; height: min(62vh, 640px); touch-action: none; cursor: zoom-in; user-select: none; -webkit-user-select: none; }
+  .zoom.zoomed { cursor: grab; }
+  .zoom img { width: 100%; height: 100%; max-height: none; object-fit: contain; transform-origin: 50% 50%; will-change: transform; -webkit-user-drag: none; }
+  .zbar { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; z-index: 2; }
+  .zbar button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: rgba(11,13,16,.85); color: var(--ink); font-size: 1.15rem; cursor: pointer; }
+  .zbar button:hover:not(:disabled) { border-color: var(--acc); color: var(--acc); }
+  .zbar button:disabled { opacity: .35; cursor: default; }
+  .zhint { position: absolute; left: 12px; bottom: 16px; font: .72rem var(--mono); color: var(--soft); background: rgba(11,13,16,.75); padding: 5px 10px; border-radius: 999px; pointer-events: none; }
+  .zoom.zoomed .zhint { display: none; }
+  .d-body { padding: 22px 24px 26px; }
+  .d-body p { color: var(--soft); margin-top: 8px; }
+  .d-tabs { display: flex; gap: 8px; margin-top: 16px; }
+  .d-close { position: sticky; top: 10px; float: right; margin: 10px 10px -52px 0; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line); background: rgba(11,13,16,.85); color: var(--ink); font-size: 1.4rem; cursor: pointer; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0; color: var(--soft); font: .8rem var(--mono); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: minmax(0,1fr); gap: 16px; }
+    .stage-col { order: -1; }
+    .stage { height: 36svh; min-height: 240px; }
+    #hero-chips { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-top: 10px; }
+    #hero-chips .chip { flex: 0 0 auto; }
+    section { padding: 64px 0; }
+  }
+  @media (max-width: 420px) { nav a { padding: 8px 6px; } .wrap { padding: 0 18px; } }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .reveal { opacity: 1; transform: none; transition: none; }
+    .reveal { opacity: 1; transform: none; }
     * { animation: none !important; transition: none !important; }
   }
-
-  header.site {
-    position: sticky; top: 0; z-index: 20;
-    background: rgba(250, 245, 239, .92);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav {
-    max-width: 1080px; margin: 0 auto; padding: 14px 24px;
-    display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  }
-  .nav .brand { font-family: var(--serif); font-size: 1.15rem; color: var(--ink); text-decoration: none; }
-  .nav .brand strong { color: var(--terra); }
-  .nav nav a {
-    color: var(--ink-soft); text-decoration: none; font-size: .92rem;
-    padding: 6px 10px; border-radius: 8px;
-    transition: color .2s, background .2s;
-  }
-  .nav nav a:hover, .nav nav a:focus { color: var(--terra-deep); background: var(--bg-soft); }
-
-  .hero {
-    max-width: 1080px; margin: 0 auto; padding: 88px 24px 64px;
-    display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center;
-  }
-  .hero .kicker {
-    display: inline-block; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase;
-    color: var(--terra-deep); margin-bottom: 14px;
-  }
-  .hero h1 { font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.15; }
-  .hero h1 em { font-style: normal; color: var(--terra); }
-  .hero p.lead { margin: 18px 0 26px; font-size: 1.08rem; color: var(--ink-soft); max-width: 34rem; }
-  .hero .meta-line { font-size: .9rem; color: var(--ink-soft); margin-top: 22px; }
-  .hero .meta-line b { color: var(--terra-deep); font-weight: 600; }
-  .btn {
-    display: inline-block; background: var(--terra); color: var(--cream);
-    padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600;
-    transition: transform .2s, box-shadow .2s, background .2s;
-    box-shadow: var(--shadow);
-  }
-  .btn:hover, .btn:focus-visible { background: var(--terra-deep); transform: translateY(-2px); box-shadow: var(--shadow-lift); }
-  .hero-media {
-    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lift);
-    background: var(--bg-soft); aspect-ratio: 16/10; position: relative;
-  }
-  .hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin: 28px 0 34px; }
-  .filter-btn {
-    border: 1px solid var(--line); background: var(--cream); color: var(--ink-soft);
-    padding: 8px 16px; border-radius: 999px; cursor: pointer; font-size: .92rem; font-family: var(--sans);
-    transition: all .22s ease;
-  }
-  .filter-btn:hover { border-color: var(--terra); color: var(--terra-deep); transform: translateY(-1px); }
-  .filter-btn[aria-pressed="true"] {
-    background: var(--terra); border-color: var(--terra); color: var(--cream);
-    box-shadow: var(--shadow);
-  }
-  .filter-btn .count { opacity: .7; font-size: .82rem; margin-left: 4px; }
-
-  /* Werk-sectie: kop gecentreerd, galerij full-bleed doorscrollbaar */
-  .werk-head { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
-  .werk-bar { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 26px; }
-  .rail {
-    display: flex; gap: 24px; overflow-x: auto; overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    padding: 10px max(24px, calc(50vw - 516px)) 30px;
-    scrollbar-width: none;
-  }
-  .rail::-webkit-scrollbar { display: none; }
-  .rail .card { flex: 0 0 min(340px, 80vw); scroll-snap-align: start; }
-  .rail-nav { display: flex; gap: 10px; }
-  .rail-btn {
-    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line);
-    background: var(--cream); color: var(--terra-deep); font-size: 1.35rem; cursor: pointer; line-height: 1;
-    transition: all .2s ease; box-shadow: var(--shadow);
-  }
-  .rail-btn:hover, .rail-btn:focus-visible { background: var(--terra); color: var(--cream); border-color: var(--terra); outline: none; }
-  .card {
-    background: var(--cream); border-radius: var(--radius); overflow: hidden;
-    box-shadow: var(--shadow); cursor: pointer; border: 1px solid rgba(229, 216, 202, .6);
-    transition: transform .25s ease, box-shadow .25s ease;
-    display: flex; flex-direction: column;
-  }
-  .card:hover, .card:focus-visible { transform: translateY(-4px); box-shadow: var(--shadow-lift); outline: none; border-color: var(--terra); }
-  .card .thumb { aspect-ratio: 4/3; background: var(--bg-soft); overflow: hidden; position: relative; }
-  .card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .card .thumb img { transition: transform .5s ease; }
-  .card:hover .thumb img { transform: scale(1.05); }
-  .card .thumb .cat-chip {
-    position: absolute; top: 10px; left: 10px;
-    background: rgba(250, 245, 239, .9); color: var(--terra-deep);
-    font-size: .74rem; padding: 3px 10px; border-radius: 999px; font-weight: 600;
-  }
-  .card .thumb .video-chip {
-    position: absolute; bottom: 10px; right: 10px;
-    background: rgba(59, 47, 42, .75); color: var(--cream);
-    font-size: .74rem; padding: 3px 9px; border-radius: 999px;
-  }
-  .card .thumb .model-chip {
-    position: absolute; bottom: 10px; left: 10px;
-    background: var(--terra); color: var(--cream);
-    font-size: .74rem; padding: 3px 9px; border-radius: 999px; font-weight: 600;
-  }
-  .card .body { padding: 16px 18px 18px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
-  .card h3 { font-size: 1.12rem; }
-  .card .desc { font-size: .92rem; color: var(--ink-soft); flex: 1; }
-  .card .specs { font-size: .82rem; color: var(--ink-soft); display: flex; gap: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
-  .card .specs b { color: var(--ink); font-weight: 600; }
-  .card.hidden { display: none; }
-
-  .lightbox {
-    position: fixed; inset: 0; z-index: 50; display: none;
-    background: rgba(43, 33, 28, .82); backdrop-filter: blur(4px);
-    align-items: center; justify-content: center; padding: 24px;
-  }
-  .lightbox.open { display: flex; animation: fadein .25s ease; }
-  @keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
-  .lightbox figure {
-    max-width: 860px; width: 100%; background: var(--cream);
-    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lift);
-    animation: pop .3s ease;
-  }
-  @keyframes pop { from { transform: scale(.96); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-  .lightbox img, .lightbox video { width: 100%; max-height: 62vh; object-fit: contain; background: #2b211c; }
-  .lightbox figcaption { padding: 18px 22px; }
-  .lightbox figcaption h3 { font-size: 1.25rem; margin-bottom: 4px; }
-  .lightbox figcaption p { color: var(--ink-soft); font-size: .95rem; }
-  .lightbox .close {
-    position: absolute; top: 18px; right: 22px; color: var(--cream);
-    background: none; border: none; font-size: 2rem; cursor: pointer; line-height: 1;
-    transition: transform .2s;
-  }
-  .lightbox .close:hover { transform: rotate(90deg); }
-
-  .wip-banner {
-    max-width: 1080px; margin: 24px auto -36px; padding: 0 24px;
-  }
-  .wip-banner span {
-    display: inline-block; background: var(--terra); color: var(--cream);
-    font-size: .85rem; font-weight: 600; padding: 6px 16px; border-radius: 999px;
-    box-shadow: var(--shadow);
-  }
-
-  #stl-viewer {
-    border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-lift);
-    background: var(--cream); position: relative; aspect-ratio: 16/10;
-  }
-  #stl-viewer canvas { display: block; width: 100%; height: 100%; }
-  .model-ph {
-    width: 100%; height: 100%; display: flex; flex-direction: column;
-    align-items: center; justify-content: center; gap: 6px;
-    background: linear-gradient(135deg, #f3e9de, #e9d5c3);
-    color: var(--terra-deep); font-weight: 600;
-  }
-  .model-ph span { font-size: 1.5rem; }
-  .model-ph small { color: var(--ink-soft); font-weight: 400; }
-  .viewer-hint { font-size: .85rem; color: var(--ink-soft); margin-top: 12px; }
-
-  footer.site { border-top: 1px solid var(--line); background: var(--bg-soft); }
-  footer.site .inner {
-    max-width: 1080px; margin: 0 auto; padding: 40px 24px;
-    display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
-    color: var(--ink-soft); font-size: .9rem;
-  }
-
-  @media (max-width: 820px) {
-    .hero { grid-template-columns: 1fr; padding-top: 56px; }
-    .hero-media { order: -1; }
-    section { padding: 52px 20px; }
-    .werk-head { padding: 52px 20px 0; }
-    .rail { padding: 10px 20px 26px; }
-    .stats { gap: 28px; }
+  .wip-badge {
+    display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 14px;
+    padding: .32rem .75rem; background: var(--panel); color: var(--acc);
+    border: 1px solid var(--line); border-radius: 999px;
+    font: 600 .8rem/1.35 var(--mono);
   }
 </style>
 </head>
 <body>
-
-<header class="site">
-  <div class="nav">
-    <a class="brand" href="#top"><strong>Dieter</strong> Benoot</a>
-    <nav>
-      <a href="#over">Over</a>
-      <a href="#werk">Werk</a>
-      <a href="#viewer">3D</a>
-    </nav>
+<div id="progress"></div>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top">DIETER<i>.</i>BENOOT</a>
+    <nav aria-label="Hoofdmenu"><a href="#printers">Printers</a><a href="#over">Over</a><a href="#werk">Werk</a></nav>
   </div>
 </header>
 
 <main id="top">
-  <div class="wip-banner">
-    <span>🚧 <span lang="en">Under construction</span></span>
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="wip-badge"><span aria-hidden="true">🚧</span> <span lang="en">Under construction</span></p>
+        <span class="kicker">3D-print portfolio · hobby</span>
+        <h1>Ik <em>maak</em> dingen die blijven.</h1>
+        <p class="lead">Hoi, ik ben Dieter. Op mijn Bambu Lab-printers ontstaan functionele én decoratieve stukken, van keukenrolhouder tot Halloweenhuis.</p>
+        <div class="actions">
+          <a class="btn" href="#werk">Bekijk mijn werk</a>
+          <a class="btn ghost" href="#printers">Wat print ik nu?</a>
+        </div>
+      </div>
+      <div class="stage-col">
+        <div class="stage" id="hero-stage"><div class="msg" id="hero-msg">3D-model laden…</div></div>
+        <div class="chips" id="hero-chips" role="group" aria-label="Kies een 3D-model"></div>
+      </div>
+    </div>
   </div>
 
-  <div class="hero">
-    <div class="reveal">
-      <span class="kicker">3D-print portfolio · hobby</span>
-      <h1>Hoi! Ik ben Dieter. Ik <em>maak</em> dingen die blijven.</h1>
-      <p class="lead">
-        Op mijn Bambu Lab-printer ontstaan functionele én decoratieve stukken,
-        van keukenrolhouder tot Halloweenhuis. Kijk gerust alvast rond in de galerij.
-      </p>
-      <a class="btn" href="#werk">Bekijk mijn werk</a>
-      <p class="meta-line" id="meta-line"></p>
-      <p class="meta-line" id="laatst-geprint" style="display:none; margin-top:10px;"></p>
+  <section id="printers" hidden>
+    <div class="wrap reveal">
+      <span class="kicker">Vers van de printplaat</span>
+      <h2>Laatst geprint</h2>
+      <div class="printers" id="printer-cards"></div>
     </div>
-    <div class="hero-media reveal">
-      <video muted loop playsinline preload="metadata" controls
-             src="web_videos/keukenrolhouder.mp4"></video>
-    </div>
-  </div>
+  </section>
 
   <section id="over">
-    <div class="reveal">
-      <span class="sec-kicker">Over mij</span>
+    <div class="wrap reveal">
+      <span class="kicker">Over mij</span>
       <h2>Van idee tot gedrukt stuk</h2>
-      <p class="sec-lead">
-        Ik print vooral met PLA, PETG en ASA op mijn Bambu Lab-printers, meestal ontwerpen
-        die ik zelf maak of aanpas aan een concrete behoefte thuis. Elk stuk in de galerij
-        komt met materiaal en printtijd, zodat je een eerlijk beeld krijgt.
-      </p>
+      <p class="lead">Ik print vooral met PLA, PETG en ASA op mijn Bambu Lab-printers, meestal ontwerpen die ik zelf maak of aanpas aan een concrete behoefte thuis. Elk stuk in de galerij komt met materiaal en, waar bekend, printtijd.</p>
       <div class="stats" id="stats"></div>
     </div>
   </section>
 
-  <section id="werk" style="padding:0; max-width:none;">
-    <div class="werk-head reveal" style="padding-top:88px;">
-      <span class="sec-kicker">Galerij</span>
-      <h2>Recent werk — scroll door</h2>
-      <div class="werk-bar">
-        <div class="filters" id="filters" role="group" aria-label="Filter galerij" style="margin:0;"></div>
-        <div class="rail-nav">
-          <button class="rail-btn" id="rail-prev" aria-label="Scroll terug">&lsaquo;</button>
-          <button class="rail-btn" id="rail-next" aria-label="Scroll verder">&rsaquo;</button>
-        </div>
-      </div>
-    </div>
-    <div class="rail" id="grid"></div>
-  </section>
-  <section id="viewer">
-    <div class="reveal">
-      <span class="sec-kicker">Interactief</span>
-      <h2>Draai zelf aan het model</h2>
-      <p class="sec-lead" style="margin-top:12px;">
-        Kies een object en bekijk het in 3D:
-        sleep met de muis om te draaien, scroll om te zoomen.
-      </p>
-      <div style="display:flex; align-items:center; gap:12px; margin-top:20px; flex-wrap:wrap;">
-        <label for="model-select" style="font-size:.9rem; color:var(--ink-soft);">Object:</label>
-        <select id="model-select" style="padding:8px 14px; border-radius:999px; border:1px solid var(--line); background:var(--cream); font-family:var(--sans); font-size:.92rem; color:var(--ink);"></select>
-      </div>
-      <div id="stl-viewer" style="margin-top:24px;"></div>
-      <p class="viewer-hint" id="viewer-hint"></p>
+  <section id="werk">
+    <div class="wrap">
+      <span class="kicker">Galerij</span>
+      <h2>Recent werk</h2>
+      <p class="lead">Klik op een stuk voor de grote foto, de details en — als het er is — het 3D-model.</p>
+      <div class="filters" id="filters" role="group" aria-label="Filter galerij"></div>
+      <div class="grid" id="grid"></div>
     </div>
   </section>
 </main>
 
-<footer class="site">
-  <div class="inner">
-    <span>© <span id="year"></span> Dieter Benoot</span>
-    <span>benoot.be — in opbouw</span>
-  </div>
-</footer>
+<footer><div class="wrap"><span>© <span id="year"></span> Dieter Benoot</span><span>benoot.be</span></div></footer>
 
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Print details">
-  <button class="close" id="lb-close" aria-label="Sluiten">&times;</button>
-  <figure>
-    <div id="lb-media"></div>
-    <figcaption id="lb-cap"></figcaption>
-  </figure>
-</div>
+<dialog id="detail" aria-labelledby="d-title">
+  <button class="d-close" id="d-close" aria-label="Sluiten">&times;</button>
+  <div class="d-media" id="d-media"></div>
+  <div class="d-body" id="d-body"></div>
+</dialog>
 
 <script>
-/* ============================================================
-   DATA-LAAG (dynamisch, met terugvalopties in volgorde):
-   1. prints.php  — PHP scant automatisch web_images/ + web_videos/
-                    (werkt zodra PHP in Web Station is ingeschakeld;
-                    dan verschijnt een nieuwe foto automatisch!)
-   2. prints.json — statische lijst, handig bij te houden via GitHub
-   3. ingebouwde data hieronder — laatste redmiddel
-   ============================================================ */
-const FALLBACK_PRINTS = [
-  { id: "keukenrolhouder", titel: "Keukenrolhouder",
-    omschrijving: "Wandhouder voor keukenrollen met afneembare klep, gedrukt in PETG.",
-    categorie: "functioneel", afbeelding: null, video: "web_videos/keukenrolhouder.mp4",
-    materiaal: "PETG", printtijd: 6.5, datum: "2026-10-26" },
-  { id: "AlchemyLab", titel: "Alchemy Lab", omschrijving: "",
-    categorie: "decoratief", afbeelding: "web_images/AlchemyLab.jpeg", video: null,
-    materiaal: "PLA", printtijd: null, datum: "2026-10-29" },
-  { id: "Batterij_deksel_mini", titel: "Batterijdeksel Mini",
-    omschrijving: "Vervangend deksel voor de batterij van de classic Mini.",
-    categorie: "functioneel", afbeelding: "web_images/Batterij_deksel_mini.jpeg", video: null,
-    model: "web_models/BatteryLidMini.stl",
-    materiaal: "PLA", printtijd: null, datum: "2026-10-26" },
-  { id: "HalloweenHouseDonker", titel: "Halloweenhuis (donker)", omschrijving: "",
-    categorie: "decoratief", afbeelding: "web_images/HalloweenHouseDonker.jpeg", video: null,
-    materiaal: "PLA", printtijd: null, datum: "2026-10-26" },
-  { id: "OmvormerKoeling", titel: "Omvormer-koeling", omschrijving: "",
-    categorie: "functioneel", afbeelding: "web_images/OmvormerKoeling.jpeg", video: null,
-    materiaal: "PLA", printtijd: null, datum: "2026-10-26" },
-  { id: "OmvormerKoeling2", titel: "Omvormer-koeling v2", omschrijving: "",
-    categorie: "functioneel", afbeelding: "web_images/OmvormerKoeling2.jpeg", video: null,
-    materiaal: "PLA", printtijd: null, datum: "2026-10-26" },
-  { id: "BasketterPortret", titel: "Basketter-portret", omschrijving: "",
-    categorie: "decoratief", afbeelding: "web_images/BasketterPortret.jpeg", video: null,
-    materiaal: "PLA", printtijd: null, datum: "2026-10-26" },
-  { id: "Dagplanning 3", titel: "Dagplanning-mandje (hex ribbed)",
-    omschrijving: "Mandje voor de schooldagplanning, gegenereerd met de universal basket generator.",
-    categorie: "functioneel", afbeelding: null, video: null,
-    model: "web_images/Dagplanning 3.stl",
-    materiaal: "PLA", printtijd: null, datum: "2026-11-08" }
-];
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const grid = document.getElementById("grid");
-const filtersEl = document.getElementById("filters");
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function ago(dateStr) {
+    var d = Math.max(0, Math.floor((Date.now() - new Date(dateStr)) / 86400000));
+    return d === 0 ? "vandaag" : d === 1 ? "gisteren" : d + " dagen geleden";
+  }
+  function specs(p) {
+    var box = el("span", "specs");
+    box.appendChild(el("b", null, p.materiaal));
+    if (p.printtijd != null) box.appendChild(el("span", null, p.printtijd + " u print"));
+    box.appendChild(el("span", null, ago(p.datum)));
+    return box;
+  }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
-function daysAgo(dateStr) {
-  return Math.max(0, Math.round((Date.now() - new Date(dateStr)) / 86400000));
-}
-function specHtml(p) {
-  var parts = ["<span><b>" + p.materiaal + "</b></span>"];
-  if (p.printtijd != null) parts.push("<span><b>" + p.printtijd + "</b> u print</span>");
-  parts.push("<span><b>" + daysAgo(p.datum) + "</b> dagen geleden</span>");
-  return parts.join("");
-}
+  /* ---------- onthullen en voortgangsbalk ---------- */
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+  }, { threshold: 0.05 });
+  document.querySelectorAll(".reveal").forEach(function (n) { io.observe(n); });
+  function progress() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    $("progress").style.transform = "scaleX(" + (max > 0 ? scrollY / max : 0) + ")";
+  }
+  addEventListener("scroll", progress, { passive: true });
+  progress();
 
-function initGallery(PRINTS) {
-  var CATS = ["alles"].concat(Array.from(new Set(PRINTS.map(function (p) { return p.categorie; }))));
-  CATS.forEach(function (cat) {
-    var count = cat === "alles" ? PRINTS.length : PRINTS.filter(function (p) { return p.categorie === cat; }).length;
-    var btn = document.createElement("button");
-    btn.className = "filter-btn";
-    btn.setAttribute("aria-pressed", cat === "alles");
-    btn.innerHTML = cat.charAt(0).toUpperCase() + cat.slice(1) + ' <span class="count">' + count + "</span>";
-    btn.addEventListener("click", function () {
-      filtersEl.querySelectorAll(".filter-btn").forEach(function (b) { b.setAttribute("aria-pressed", b === btn); });
-      document.querySelectorAll(".card").forEach(function (c) {
-        c.classList.toggle("hidden", !(cat === "alles" || c.dataset.cat === cat));
-      });
-    });
-    filtersEl.appendChild(btn);
-  });
-
-  PRINTS.forEach(function (p) {
-    var card = document.createElement("article");
-    card.className = "card";
-    card.dataset.cat = p.categorie;
-    card.tabIndex = 0;
-    var media;
+  /* ---------- detailvenster ---------- */
+  var dlg = $("detail"), viewer = null;
+  function clearMedia() {
+    if (viewer) { viewer.destroy(); viewer = null; }
+    $("d-media").textContent = "";
+  }
+  function showPhoto(p) {
+    clearMedia();
+    var m;
     if (p.video) {
-      media = '<video src="' + p.video + '" muted loop playsinline preload="metadata" controls></video>';
+      m = el("video"); m.src = p.video; m.controls = true; m.loop = true; m.muted = true; m.playsInline = true; m.autoplay = !reduced;
     } else if (p.afbeelding) {
-      media = '<img src="' + p.afbeelding + '" alt="' + p.titel + '" loading="lazy" />';
-    } else if (p.model) {
-      media = '<div class="model-ph"><span>📐 3D-model</span><small>tik om te bekijken</small></div>';
-    } else {
-      media = "";
+      m = zoomable(p.afbeelding, p.titel);
     }
-    card.innerHTML =
-      '<div class="thumb">' + media +
-        '<span class="cat-chip">' + p.categorie + "</span>" +
-        (p.video ? '<span class="video-chip">video</span>' : "") +
-        (p.model ? '<span class="model-chip">📐 3D</span>' : "") +
-      "</div>" +
-      '<div class="body">' +
-        "<h3>" + p.titel + "</h3>" +
-        '<p class="desc">' + (p.omschrijving || "") + "</p>" +
-        '<div class="specs">' + specHtml(p) + "</div>" +
-      "</div>";
-    card.addEventListener("click", function () {
-      if (!p.video && !p.afbeelding && p.model) showInViewer(p);
-      else openLightbox(p);
+    if (m) $("d-media").appendChild(m);
+  }
+
+  /* afbeelding met zoom: klik, scrollwiel, knijpen, slepen en +/- knoppen */
+  function zoomable(src, alt) {
+    var box = el("div", "zoom"), img = el("img");
+    img.src = src; img.alt = alt; img.draggable = false;
+    box.appendChild(img);
+    var MAX = 6, s = 1, x = 0, y = 0;
+    var bar = el("div", "zbar");
+    function btn(label, aria, fn) {
+      var b = el("button", null, label); b.type = "button"; b.setAttribute("aria-label", aria);
+      b.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+      b.addEventListener("click", function (e) { e.stopPropagation(); fn(); });
+      bar.appendChild(b); return b;
+    }
+    function clamp() {
+      var mx = box.clientWidth * (s - 1) / 2, my = box.clientHeight * (s - 1) / 2;
+      x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y));
+    }
+    function apply(smooth) {
+      clamp();
+      img.style.transition = smooth ? "transform .22s ease" : "none";
+      img.style.transform = "translate(" + x + "px," + y + "px) scale(" + s + ")";
+      box.classList.toggle("zoomed", s > 1.001);
+      reset.disabled = s <= 1.001;
+    }
+    /* zoom rond een punt (cx, cy, in px vanaf het midden van het vak) */
+    function zoomAt(s2, cx, cy, smooth) {
+      s2 = Math.max(1, Math.min(MAX, s2));
+      var k = s2 / s;
+      x = cx - (cx - x) * k; y = cy - (cy - y) * k; s = s2;
+      if (s === 1) { x = 0; y = 0; }
+      apply(smooth);
+    }
+    function mid(e) {
+      var r = box.getBoundingClientRect();
+      return { x: e.clientX - r.left - r.width / 2, y: e.clientY - r.top - r.height / 2 };
+    }
+    btn("+", "Inzoomen", function () { zoomAt(s * 1.6, 0, 0, true); });
+    btn("−", "Uitzoomen", function () { zoomAt(s / 1.6, 0, 0, true); });
+    var reset = btn("⤢", "Zoom herstellen", function () { zoomAt(1, 0, 0, true); });
+    reset.disabled = true;
+    box.appendChild(bar);
+    box.appendChild(el("div", "zhint", "Klik of scrol om in te zoomen"));
+
+    box.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var c = mid(e);
+      zoomAt(s * Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.0018)), c.x, c.y, false);
+    }, { passive: false });
+
+    var ptrs = new Map(), moved = 0, startDist = 0, startS = 1;
+    function dist() { var a = Array.from(ptrs.values()); return Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y); }
+    box.addEventListener("pointerdown", function (e) {
+      box.setPointerCapture(e.pointerId);
+      ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (ptrs.size === 1) moved = 0;
+      if (ptrs.size === 2) { startDist = dist(); startS = s; moved = 99; }
     });
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") {
+    box.addEventListener("pointermove", function (e) {
+      var q = ptrs.get(e.pointerId);
+      if (!q) return;
+      if (ptrs.size === 2) {
+        q.x = e.clientX; q.y = e.clientY;
+        var a = Array.from(ptrs.values()), r = box.getBoundingClientRect();
+        zoomAt(startS * dist() / startDist, (a[0].x + a[1].x) / 2 - r.left - r.width / 2, (a[0].y + a[1].y) / 2 - r.top - r.height / 2, false);
+        return;
+      }
+      var dx = e.clientX - q.x, dy = e.clientY - q.y;
+      q.x = e.clientX; q.y = e.clientY;
+      moved += Math.abs(dx) + Math.abs(dy);
+      if (s > 1.001) { x += dx; y += dy; apply(false); }
+    });
+    function up(e) {
+      var wasClick = ptrs.size === 1 && moved < 6 && e.type === "pointerup";
+      ptrs.delete(e.pointerId);
+      if (wasClick) {
+        if (s > 1.001) zoomAt(1, 0, 0, true);
+        else { var c = mid(e); zoomAt(2.6, c.x, c.y, true); }
+      }
+    }
+    box.addEventListener("pointerup", up);
+    box.addEventListener("pointercancel", up);
+    box.tabIndex = 0;
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "+" || e.key === "=") zoomAt(s * 1.5, 0, 0, true);
+      else if (e.key === "-") zoomAt(s / 1.5, 0, 0, true);
+      else if (e.key === "0") zoomAt(1, 0, 0, true);
+      else if (s > 1.001 && e.key.indexOf("Arrow") === 0) {
         e.preventDefault();
-        if (!p.video && !p.afbeelding && p.model) showInViewer(p);
-        else openLightbox(p);
+        var st = 60; if (e.key === "ArrowLeft") x += st; if (e.key === "ArrowRight") x -= st;
+        if (e.key === "ArrowUp") y += st; if (e.key === "ArrowDown") y -= st;
+        apply(true);
       }
     });
-    grid.appendChild(card);
-  });
-
-  document.getElementById("meta-line").innerHTML =
-    "<b>" + PRINTS.length + "</b> stukken in de galerij";
-  var mats = Array.from(new Set(PRINTS.map(function (p) { return p.materiaal; })));
-  var statsEl = document.getElementById("stats");
-  if (statsEl) statsEl.innerHTML =
-    '<div class="stat"><b>' + PRINTS.length + '</b><span>stukken in de galerij</span></div>' +
-    '<div class="stat"><b>3</b><span>printers in huis</span></div>' +
-    '<div class="stat"><b>' + mats.length + '</b><span>materialen</span></div>';
-
-  var modelsForViewer = PRINTS.filter(function (p) { return p.model; }).map(function (p) {
-    return {
-      id: p.id,
-      titel: p.titel,
-      url: p.model,
-      bestand: p.model.split("/").pop(),
-      omschrijving: p.omschrijving
-    };
-  });
-  if (window.DV) {
-    window.DV.setModels(modelsForViewer);
-  } else {
-    /* viewer-module nog niet geladen: bewaar voor later */
-    window.__MODELS = modelsForViewer;
+    return box;
   }
-}
-
-function showInViewer(p) {
-  if (window.DV) {
-    window.DV.show(p.id);
-    document.getElementById("viewer").scrollIntoView({ behavior: "smooth" });
-    closeLightbox();
+  function show3d(p) {
+    clearMedia();
+    var stage = el("div", "stage");
+    var msg = el("div", "msg", "3D-model laden…");
+    stage.appendChild(msg);
+    $("d-media").appendChild(stage);
+    if (!window.DV) { msg.textContent = "3D-weergave is niet beschikbaar."; return; }
+    viewer = window.DV.create(stage, { zoom: true, msg: msg });
+    viewer.load(p.model);
   }
-}
-
-/* Dynamisch ophalen: prints.php -> prints.json -> ingebouwd */
-fetch("prints.php")
-  .then(function (r) { if (!r.ok) throw new Error("php uit"); return r.json(); })
-  .catch(function () {
-    return fetch("prints.json")
-      .then(function (r) { if (!r.ok) throw new Error("geen json"); return r.json(); });
-  })
-  .then(initGallery)
-  .catch(function () { initGallery(FALLBACK_PRINTS); });
-
-/* Lightbox */
-var lb = document.getElementById("lightbox");
-var lbMedia = document.getElementById("lb-media");
-var lbCap = document.getElementById("lb-cap");
-function openLightbox(p) {
-  lbMedia.innerHTML = p.video
-    ? '<video src="' + p.video + '" controls autoplay muted loop playsinline></video>'
-    : '<img src="' + p.afbeelding + '" alt="' + p.titel + '" />';
-  lbCap.innerHTML = "<h3>" + p.titel + "</h3><p>" + (p.omschrijving || "") + "</p>" +
-    '<div class="specs">' + specHtml(p) + "</div>";
-  if (p.model) {
-    var btn3d = document.createElement("button");
-    btn3d.className = "btn";
-    btn3d.style.marginTop = "14px";
-    btn3d.textContent = "📐 Bekijk in 3D";
-    btn3d.addEventListener("click", function () { showInViewer(p); });
-    lbCap.appendChild(btn3d);
+  function open(p) {
+    var body = $("d-body");
+    body.textContent = "";
+    var h = el("h3", null, p.titel); h.id = "d-title";
+    body.appendChild(h);
+    if (p.omschrijving) body.appendChild(el("p", null, p.omschrijving));
+    body.appendChild(specs(p));
+    var hasPhoto = !!(p.video || p.afbeelding), start3d = !hasPhoto && p.model;
+    dlg.showModal();
+    document.body.style.overflow = "hidden";
+    if (hasPhoto && p.model) {
+      var tabs = el("div", "d-tabs");
+      var a = el("button", "chip", p.video ? "Video" : "Foto"), b = el("button", "chip", "Draai in 3D");
+      var pick = function (three) {
+        a.setAttribute("aria-pressed", !three); b.setAttribute("aria-pressed", three);
+        if (three) show3d(p); else showPhoto(p);
+      };
+      a.onclick = function () { pick(false); };
+      b.onclick = function () { pick(true); };
+      tabs.appendChild(a); tabs.appendChild(b); body.appendChild(tabs);
+      pick(false);
+    } else if (start3d) { show3d(p); } else { showPhoto(p); }
   }
-  lb.classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-function closeLightbox() {
-  lb.classList.remove("open");
-  lbMedia.innerHTML = "";
-  document.body.style.overflow = "";
-}
-document.getElementById("lb-close").addEventListener("click", closeLightbox);
-lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
-document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeLightbox(); });
+  dlg.addEventListener("close", function () { clearMedia(); document.body.style.overflow = ""; });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  $("d-close").onclick = function () { dlg.close(); };
 
-
-/* Laatst geprint: live gegevens per printer (HA-webhook -> laatst_geprint.json) */
-(function () {
-  fetch("laatst_geprint.json")
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d) return;
-      var el = document.getElementById("laatst-geprint");
-      if (!el) return;
-      var volgorde = ["h2c", "x2d", "x2d_kobe"];
-      var namen = { h2c: "H2C", x2d: "X2D", x2d_kobe: "X2D Kobe" };
-      var stuk = [];
-      volgorde.forEach(function (k) {
-        var p = d[k];
-        if (!p || !p.taak) return;
-        var taak = p.taak.replace(/\.gcode(\.gcode)?$/i, "").replace(/_/g, " ");
-        var t = p.einde ? new Date(p.einde) : null;
-        var wanneer = "";
-        if (t && !isNaN(t)) {
-          var tijd = t.toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" });
-          wanneer = t.toDateString() === new Date().toDateString()
-            ? "vandaag om " + tijd
-            : t.toLocaleDateString("nl-BE", { day: "numeric", month: "short" }) + " om " + tijd;
-        }
-        stuk.push("<b>" + namen[k] + "</b>: " + taak +
-          (p.gewicht ? " (" + p.gewicht + " g)" : "") + (wanneer ? " · " + wanneer : ""));
-      });
-      if (!stuk.length) return;
-      el.innerHTML = "Laatst geprint — " + stuk.join(" · ");
-      el.style.display = "";
-    })
-    .catch(function () {});
-})();
-
-/* Galerij-pijltjes: scroll de rail met twee kaarten per klik */
-(function () {
-  var rail = document.getElementById("grid");
-  var prev = document.getElementById("rail-prev");
-  var next = document.getElementById("rail-next");
-  function step() {
-    var c = rail.querySelector(".card");
-    return c ? c.offsetWidth + 24 : 360;
-  }
-  if (prev) prev.addEventListener("click", function () { rail.scrollBy({ left: -step() * 2, behavior: "smooth" }); });
-  if (next) next.addEventListener("click", function () { rail.scrollBy({ left: step() * 2, behavior: "smooth" }); });
-})();
-
-/* Scroll-reveal */
-(function () {
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (en) {
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  /* ---------- hero: modelkeuze ---------- */
+  var heroModels = [], hero = null;
+  function initHero() {
+    if (hero || !window.DV || !heroModels.length) return;
+    var msg = $("hero-msg");
+    try { hero = window.DV.create($("hero-stage"), { auto: true, msg: msg }); }
+    catch (e) { fallbackHero(); return; }
+    var chips = $("hero-chips");
+    heroModels.forEach(function (p, i) {
+      var c = el("button", "chip", p.titel);
+      c.setAttribute("aria-pressed", i === 0);
+      c.onclick = function () {
+        chips.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === c); });
+        hero.load(p.model);
+      };
+      chips.appendChild(c);
     });
-  }, { threshold: 0.15 });
-  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
-})();
+    hero.load(heroModels[0].model);
+  }
+  /* geen WebGL of geen CDN: dan een foto in plaats van het 3D-model */
+  var heroPoster = null;
+  function fallbackHero() {
+    var stage = $("hero-stage");
+    if (hero || !heroPoster || stage.querySelector(".poster")) return;
+    stage.textContent = "";
+    var img = el("img", "poster"); img.src = heroPoster.afbeelding; img.alt = heroPoster.titel;
+    stage.appendChild(img);
+  }
+  addEventListener("dv-ready", initHero);
+  setTimeout(function () { if (!window.DV) fallbackHero(); }, 8000);
 
-document.getElementById("year").textContent = new Date().getFullYear();
+  /* ---------- galerij ---------- */
+  function initGallery(prints) {
+    var grid = $("grid"), filters = $("filters");
+    var cats = ["alles"].concat(Array.from(new Set(prints.map(function (p) { return p.categorie; }))));
+    cats.forEach(function (cat) {
+      var n = cat === "alles" ? prints.length : prints.filter(function (p) { return p.categorie === cat; }).length;
+      var b = el("button", "chip", cap(cat) + " " + n);
+      b.setAttribute("aria-pressed", cat === "alles");
+      b.onclick = function () {
+        filters.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+        grid.querySelectorAll(".card").forEach(function (c) { c.hidden = cat !== "alles" && c.dataset.cat !== cat; });
+        progress();
+      };
+      filters.appendChild(b);
+    });
+
+    prints.forEach(function (p) {
+      var card = el("button", "card reveal");
+      card.type = "button";
+      card.dataset.cat = p.categorie;
+      var thumb = el("span", "thumb");
+      if (p.video) {
+        var v = el("video"); v.src = p.video + "#t=1"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
+        thumb.appendChild(v);
+        card.onmouseenter = function () { if (!reduced) v.play().catch(function () {}); };
+        card.onmouseleave = function () { v.pause(); };
+      } else if (p.afbeelding) {
+        var i = el("img"); i.src = p.afbeelding; i.alt = ""; i.loading = "lazy";
+        thumb.appendChild(i);
+      }
+      var tags = [p.video ? "▶ video" : null, p.model ? "3D" : null].filter(Boolean);
+      if (tags.length) thumb.appendChild(el("span", "badge", tags.join(" · ")));
+      var body = el("span", "body");
+      var h = el("h3", null, p.titel);
+      body.appendChild(h); body.appendChild(specs(p));
+      card.appendChild(thumb); card.appendChild(body);
+      card.addEventListener("click", function () { open(p); });
+      grid.appendChild(card);
+      io.observe(card);
+      /* na het inschuiven de reveal-vertraging weghalen, zodat hover snel reageert */
+      card.addEventListener("transitionend", function done(e) {
+        if (e.propertyName === "opacity") { card.classList.remove("reveal", "in"); card.removeEventListener("transitionend", done); }
+      });
+    });
+
+    var mats = new Set(prints.map(function (p) { return p.materiaal; }));
+    [[prints.length, "stukken in de galerij"], [3, "printers in huis"], [mats.size, "materialen in de galerij"],
+     [prints.filter(function (p) { return p.model; }).length, "modellen om in 3D te draaien"]].forEach(function (s) {
+      var d = el("div"); d.appendChild(el("b", null, s[0])); d.appendChild(el("span", null, s[1]));
+      $("stats").appendChild(d);
+    });
+
+    /* het zwaarste model (bloempot, 32 MB) komt niet als eerste in de hero */
+    var zwaar = /MoodBuddies/i;
+    var withModel = prints.filter(function (p) { return p.model; });
+    withModel.sort(function (a, b) {
+      var rank = function (p) { return /Mandje/i.test(p.id) ? 0 : zwaar.test(p.id) ? 2 : 1; };
+      return rank(a) - rank(b);
+    });
+    heroModels = withModel.slice(0, 5);
+    heroPoster = prints.filter(function (p) { return p.afbeelding; })[0] || null;
+    if (!heroModels.length) fallbackHero();
+    initHero();
+    progress();
+  }
+
+  fetch("prints.php")
+    .then(function (r) { if (!r.ok) throw new Error("php uit"); return r.json(); })
+    .catch(function () { return fetch("prints.json").then(function (r) { if (!r.ok) throw new Error("geen json"); return r.json(); }); })
+    .then(initGallery)
+    .catch(function () { $("grid").appendChild(el("p", "lead", "De galerij kon niet geladen worden. Probeer straks opnieuw.")); });
+
+  /* ---------- printerpaneel (laatst_geprint.json) ---------- */
+  function leesbaar(taak) {
+    var t = taak.replace(/(\.gcode|\.3mf)+$/i, "").replace(/_/g, " ").replace(/^\d{5,}[-\s]*/, "").trim();
+    var delen = t.split(/\s*\+\s*/);
+    if (delen.every(function (d) { return /^object\s*\d*$/i.test(d); })) {
+      return delen.length === 1 ? "Naamloos stuk" : "Set van " + delen.length + " onderdelen";
+    }
+    return delen.filter(function (d, i) { return delen.indexOf(d) === i; }).join(" + ");
+  }
+  function wanneer(iso) {
+    var t = iso ? new Date(iso) : null;
+    if (!t || isNaN(t)) return "";
+    var tijd = t.toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit" });
+    return t.toDateString() === new Date().toDateString()
+      ? "vandaag " + tijd
+      : t.toLocaleDateString("nl-BE", { day: "numeric", month: "short" }) + " " + tijd;
+  }
+  function loadPrinters() {
+    fetch("laatst_geprint.json", { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d) return;
+        var box = $("printer-cards"), namen = { h2c: "H2C", x2d: "X2D" };
+        box.textContent = "";
+        Object.keys(namen).forEach(function (k) {
+          var p = d[k];
+          if (!p || !p.taak) return;
+          var card = el("article", "printer"), top = el("div", "top");
+          top.appendChild(el("span", null, namen[k]));
+          top.appendChild(el("span", null, wanneer(p.einde)));
+          card.appendChild(top);
+          card.appendChild(el("h3", null, leesbaar(p.taak)));
+          if (p.gewicht) {
+            var w = el("div", "weight", String(p.gewicht).replace(".", ","));
+            w.appendChild(el("small", null, " g filament"));
+            card.appendChild(w);
+          }
+          box.appendChild(card);
+        });
+        $("printers").hidden = !box.children.length;
+        progress();
+      })
+      .catch(function () {});
+  }
+  loadPrinters();
+  setInterval(function () { if (!document.hidden) loadPrinters(); }, 60000);
+
+  $("year").textContent = new Date().getFullYear();
+})();
 </script>
 
 <script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
-  }
-}
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
 </script>
 <script type="module">
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { STLLoader } from "three/addons/loaders/STLLoader.js";
 
-(function () {
-  var container = document.getElementById("stl-viewer");
-  if (!container) return;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  var scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xfff9f2);
-
-  var camera = new THREE.PerspectiveCamera(45, 16 / 10, 0.1, 5000);
-  camera.up.set(0, 0, 1); /* STL-modellen zijn meestal Z-up */
-
-  var renderer = new THREE.WebGLRenderer({ antialias: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+/* Eén kijker per vak; het model wordt laag voor laag "geprint". */
+function create(container, opts) {
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.localClippingEnabled = true;
   container.appendChild(renderer.domElement);
 
-  var controls = new OrbitControls(camera, renderer.domElement);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 10000);
+  camera.up.set(0, 0, 1); /* STL is Z-up */
+  const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
+  controls.enablePan = false;
+  controls.enableZoom = !!opts.zoom;
+  controls.autoRotate = !!opts.auto && !reduced;
+  controls.autoRotateSpeed = 1.6;
+  /* in de hero moet je met de vinger nog verticaal kunnen scrollen */
+  if (!opts.zoom) renderer.domElement.style.touchAction = "pan-y";
 
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xc9b8a3, 1.1));
-  var dir = new THREE.DirectionalLight(0xffffff, 1.2);
-  dir.position.set(2, 3, 4);
-  scene.add(dir);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x20262e, 1.3));
+  const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(2, -3, 4); scene.add(key);
+  const rim = new THREE.DirectionalLight(0xc8ff3e, 1.4); rim.position.set(-4, 3, 1); scene.add(rim);
 
-  function fit() {
-    var w = container.clientWidth || 640;
-    renderer.setSize(w, w * 0.625, false);
-    camera.aspect = 16 / 10;
+  const clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 96), new THREE.MeshBasicMaterial({ color: 0xc8ff3e, transparent: true, opacity: 0.45, side: THREE.DoubleSide }));
+  ring.visible = false; scene.add(ring);
+
+  let mesh = null, ticket = 0, frame = 0, start = 0, half = 0, radius = 1, dead = false, visible = true;
+
+  function place() {
+    const fov = THREE.MathUtils.degToRad(camera.fov) / 2;
+    const fit = Math.min(fov, Math.atan(Math.tan(fov) * camera.aspect));
+    const dist = radius / Math.sin(fit) * 1.05;
+    camera.position.set(0.55, -1, 0.6).normalize().multiplyScalar(dist);
+    controls.target.set(0, 0, 0);
+    controls.update();
+  }
+  function resize() {
+    const w = container.clientWidth, h = container.clientHeight;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    if (mesh) place();
   }
-  window.addEventListener("resize", fit);
-  fit();
+  const ro = new ResizeObserver(resize); ro.observe(container); resize();
+  const vis = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); vis.observe(container);
 
-  var currentMesh = null;
-  var select = document.getElementById("model-select");
-  var hint = document.getElementById("viewer-hint");
-  var models = [];
-
-  function disposeCurrent() {
-    if (currentMesh) {
-      scene.remove(currentMesh);
-      currentMesh.geometry.dispose();
-      currentMesh.material.dispose();
-      currentMesh = null;
-    }
+  function drop() {
+    if (!mesh) return;
+    scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); mesh = null;
   }
-
-  function loadModel(m) {
-    disposeCurrent();
-    if (hint) hint.textContent = "Laden: " + m.bestand + " ...";
-    new STLLoader().load(
-      m.url,
-      function (geom) {
-        geom.computeVertexNormals();
-        var mesh = new THREE.Mesh(
-          geom,
-          new THREE.MeshStandardMaterial({ color: 0xf59f6e, roughness: 0.55, metalness: 0.05 })
-        );
-        var box = new THREE.Box3().setFromObject(mesh);
-        var size = box.getSize(new THREE.Vector3());
-        var center = box.getCenter(new THREE.Vector3());
-        mesh.position.sub(center);
-        scene.add(mesh);
-        currentMesh = mesh;
-        var maxDim = Math.max(size.x, size.y, size.z);
-        var dist = maxDim * 1.9;
-        camera.position.set(dist * 0.35, dist * 0.45, dist);
-        controls.update();
-        if (hint) hint.textContent = "Model: " + m.bestand + (m.omschrijving ? " — " + m.omschrijving : "");
-      },
-      undefined,
-      function (err) {
-        if (hint) hint.textContent = "Het 3D-model kon niet geladen worden.";
-        console.error(err);
-      }
-    );
+  function load(url) {
+    const mine = ++ticket, msg = opts.msg;
+    if (msg) msg.textContent = "3D-model laden…";
+    new STLLoader().load(url, geom => {
+      if (dead || mine !== ticket) { geom.dispose(); return; }
+      drop();
+      geom.center();
+      geom.computeVertexNormals();
+      geom.computeBoundingBox();
+      geom.computeBoundingSphere();
+      radius = geom.boundingSphere.radius;
+      half = (geom.boundingBox.max.z - geom.boundingBox.min.z) / 2;
+      mesh = new THREE.Mesh(geom, new THREE.MeshStandardMaterial({ color: 0xd9e2e8, roughness: 0.5, metalness: 0.1, clippingPlanes: [clip], side: THREE.DoubleSide }));
+      scene.add(mesh);
+      ring.scale.setScalar(radius * 1.05); ring.position.z = -half; ring.visible = true;
+      start = performance.now();
+      clip.constant = reduced ? half + 1 : -half;
+      place();
+      if (msg) msg.textContent = "Sleep om te draaien" + (opts.zoom ? " · scroll of knijp om te zoomen" : "");
+    }, ev => {
+      if (msg && mine === ticket && ev.total) msg.textContent = "3D-model laden… " + Math.round(ev.loaded / ev.total * 100) + "%";
+    }, () => { if (msg && mine === ticket) msg.textContent = "Het 3D-model kon niet geladen worden."; });
   }
-
-  function setModels(list) {
-    models = list || [];
-    if (!select) return;
-    select.innerHTML = "";
-    models.forEach(function (m, i) {
-      var opt = document.createElement("option");
-      opt.value = String(i);
-      opt.textContent = m.titel;
-      select.appendChild(opt);
-    });
-    if (models.length) {
-      select.disabled = false;
-      loadModel(models[0]);
-    } else {
-      select.disabled = true;
-      if (hint) hint.textContent = "Nog geen 3D-modellen gevonden.";
-    }
-  }
-
-  if (select) {
-    select.addEventListener("change", function () {
-      var m = models[parseInt(select.value, 10)];
-      if (m) loadModel(m);
-    });
-  }
-
-  window.DV = {
-    setModels: setModels,
-    show: function (id) {
-      for (var k = 0; k < models.length; k++) {
-        if (models[k].id === id) {
-          select.value = String(k);
-          loadModel(models[k]);
-          return;
-        }
-      }
-    }
-  };
-
-  /* als de galerij-data eerder klaar was dan dit script: nu alsnog laden */
-  if (window.__MODELS) {
-    setModels(window.__MODELS);
-    window.__MODELS = null;
-  }
-
-  (function animate() {
-    requestAnimationFrame(animate);
+  function animate(now) {
+    frame = requestAnimationFrame(animate);
+    if (!visible) return;
+    if (mesh && !reduced) clip.constant = -half + Math.min(1, (now - start) / 1800) * (half * 2 + 1);
     controls.update();
     renderer.render(scene, camera);
-  })();
-})();
+  }
+  frame = requestAnimationFrame(animate);
+
+  return {
+    load,
+    destroy() {
+      dead = true; cancelAnimationFrame(frame); ro.disconnect(); vis.disconnect(); drop();
+      ring.geometry.dispose(); ring.material.dispose(); controls.dispose();
+      renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove();
+    }
+  };
+}
+
+window.DV = { create };
+dispatchEvent(new Event("dv-ready"));
 </script>
 </body>
 </html>
