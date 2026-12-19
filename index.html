@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Dieter Benoot — 3D-print portfolio</title>
 <meta name="theme-color" content="#0b0d10" />
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=gallery-1" />
+<link rel="stylesheet" href="portfolio.css" />
 </head>
 <body>
 <div id="progress"></div>
@@ -56,10 +57,18 @@
   <section id="werk">
     <div class="wrap">
       <span class="kicker">Galerij</span>
-      <h2>Recent werk</h2>
-      <p class="lead">Klik op een stuk voor de grote foto, de details en — als het er is — het 3D-model.</p>
+      <div class="tw:flex tw:flex-col tw:gap-4 tw:sm:flex-row tw:sm:items-end tw:sm:justify-between">
+        <div>
+          <h2>Recent werk</h2>
+          <p class="lead">Klik op een stuk voor de grote foto, de details en — als het er is — het 3D-model.</p>
+        </div>
+        <button id="surprise-print" type="button" class="surprise-print tw:inline-flex tw:w-full tw:shrink-0 tw:items-center tw:justify-center tw:gap-2 tw:sm:w-auto" hidden disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Z M3 12l9 5 9-5 M3 16l9 5 9-5"/></svg>
+          Verras me
+        </button>
+      </div>
       <div class="filters" id="filters" role="group" aria-label="Filter galerij"></div>
-      <div class="grid" id="grid"></div>
+      <div id="grid" class="tw:grid tw:grid-cols-1 tw:gap-4 tw:sm:grid-cols-2 tw:sm:gap-6 tw:lg:grid-cols-3"></div>
     </div>
   </section>
 </main>
@@ -306,10 +315,10 @@
     });
 
     prints.forEach(function (p) {
-      var card = el("button", "card reveal");
+      var card = el("button", "card reveal tw:flex tw:h-full tw:w-full tw:flex-col");
       card.type = "button";
       card.dataset.cat = p.categorie;
-      var thumb = el("span", "thumb");
+      var thumb = el("span", "thumb tw:aspect-[4/3]");
       if (p.video) {
         var v = el("video"); v.src = p.video + "#t=1"; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata";
         thumb.appendChild(v);
@@ -333,6 +342,19 @@
         if (e.propertyName === "opacity") { card.classList.remove("reveal", "in"); card.removeEventListener("transitionend", done); }
       });
     });
+
+    var surprise = $("surprise-print"), lastSurprise;
+    if (surprise && prints.length) {
+      surprise.hidden = false;
+      surprise.disabled = false;
+      surprise.addEventListener("click", function () {
+        var visible = Array.from(grid.querySelectorAll(".card:not([hidden])"));
+        if (!visible.length) return;
+        var choices = visible.length > 1 ? visible.filter(function (c) { return c !== lastSurprise; }) : visible;
+        lastSurprise = choices[Math.floor(Math.random() * choices.length)];
+        lastSurprise.click();
+      });
+    }
 
     var mats = new Set(prints.map(function (p) { return p.materiaal; }));
     [[prints.length, "stukken in de galerij"], [3, "printers in huis"], [mats.size, "materialen in de galerij"],

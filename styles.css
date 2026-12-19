@@ -67,10 +67,9 @@
   .stats span { color: var(--soft); font-size: .9rem; }
 
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 32px 0; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 22px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; text-align: left; color: inherit; font: inherit; display: flex; flex-direction: column; transition: border-color .25s, transform .25s, box-shadow .25s; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; cursor: pointer; text-align: left; color: inherit; font: inherit; transition: border-color .25s, transform .25s, box-shadow .25s; }
   .card:hover { border-color: var(--acc); transform: translateY(-5px); box-shadow: 0 18px 44px rgba(0,0,0,.55); }
-  .card .thumb { display: block; aspect-ratio: 4/3; position: relative; overflow: hidden; background: var(--panel-2); }
+  .card .thumb { display: block; position: relative; overflow: hidden; background: var(--panel-2); }
   .card .thumb img, .card .thumb video { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
   .card:hover .thumb img { transform: scale(1.07); }
   .badge { position: absolute; bottom: 12px; left: 12px; background: var(--acc); color: var(--acc-ink); font: 700 .7rem var(--mono); padding: 4px 10px; border-radius: 999px; }
@@ -126,3 +125,12 @@
     border: 1px solid var(--line); border-radius: 999px;
     font: 600 .8rem/1.35 var(--mono);
   }
+
+  /* Een print ontdekken, laag voor laag. */
+  .surprise-print {
+    min-height: 44px; padding: 10px 15px; border: 1px solid var(--line); border-radius: 999px;
+    background: linear-gradient(135deg, rgba(200, 255, 62, .13), var(--panel) 64%);
+    color: var(--acc); font: 650 .82rem var(--mono); white-space: nowrap; cursor: pointer;
+    transition: border-color .2s, color .2s, background-color .2s;
+  }
+  .surprise-print:hover { border-color: var(--acc); color: var(--ink); }
