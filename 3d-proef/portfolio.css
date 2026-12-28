@@ -1,0 +1,25 @@
+/* Match the warm oak and amber vocabulary of v21, rather than a generic UI kit. */
+#portfolio-panel{display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+body[data-view=gallery] #portfolio-panel{display:block}
+#portfolio-panel h3{font:500 14px/1.3 Inter,system-ui,sans-serif;margin:0 0 8px;color:#ffe0bb}
+.portfolio-picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.portfolio-pick{border-radius:8px;display:grid;place-content:center;min-height:46px;padding:5px;font-size:12px;line-height:1.2;background:#26221f;text-align:center;white-space:normal}
+.portfolio-pick[aria-pressed=true]{color:#2a221a;background:#e5ad73;border-color:var(--amber)}
+#portfolio-detail{margin-top:12px;color:#e5d7c6;line-height:1.4;font-size:13px}
+#portfolio-detail strong{display:block;color:#fff4e3;font-size:15px;margin-bottom:4px}
+#portfolio-detail p{font-size:13px;margin:6px 0}
+#portfolio-rotate,.portfolio-photo,#portfolio-all{border-radius:9px;padding:8px 11px;font-size:12px;text-decoration:none}
+#portfolio-rotate:disabled,.portfolio-photo:disabled{opacity:.5;cursor:default}
+.portfolio-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+#portfolio-all{margin-top:10px;display:inline-block;color:var(--amber);border:1px solid var(--line);pointer-events:auto}
+#portfolio-photo-dialog{background:#211d19;color:#fff4e3;border:1px solid var(--amber);border-radius:16px;padding:16px;width:min(760px,92vw);max-height:88dvh;overflow:auto;z-index:15;box-shadow:0 18px 90px #000b}
+#portfolio-photo-dialog::backdrop{background:#100b08b8}
+#portfolio-photo-dialog img{display:block;width:100%;max-height:66dvh;object-fit:contain;border-radius:8px;background:#171410}
+#portfolio-photo-dialog h2{margin:0 35px 12px 0;font:500 22px/1.2 'Space Grotesk',sans-serif}
+#portfolio-photo-dialog button{float:right;border-radius:50%;width:30px;height:30px}
+#portfolio-photo-dialog p{color:#dbc9b8;font-size:14px}
+#portfolio-photo-dialog a{color:var(--amber)}
+body[data-view=gallery] #info{max-height:min(65dvh,520px);overflow-y:auto}
+body[data-view=gallery] #info-num{color:#ffd39e}
+@media(max-width:850px){body[data-view=gallery] #info{bottom:87px;width:min(360px,calc(100% - var(--pad)*2));padding:12px 15px;max-height:42dvh}}
+@media(max-width:520px){.brand h1{font-size:15px}.brand .eyebrow{letter-spacing:1px}.nav button{font-size:11px;padding:9px 5px}#portfolio-panel{padding-top:8px;margin-top:8px}.portfolio-pick{min-height:39px;font-size:11px}body[data-view=gallery] #info{bottom:77px;width:calc(100% - var(--pad)*2);max-height:43dvh}body[data-view=gallery] #info p#info-text{display:none}body[data-view=gallery] #info-tags{display:none}#portfolio-detail p{margin:4px 0}#portfolio-detail{margin-top:8px}.portfolio-controls{margin-top:5px}#portfolio-all{margin-top:6px}}
